@@ -43,6 +43,19 @@ toggleTheme.addEventListener('click', () => {
     localStorage.setItem('theme', next);
 });
 
+// Animation au scroll
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        entry.target.classList.toggle('visible', entry.isIntersecting);
+    });
+}, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -50px 0px'
+});
+
+document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
 // Pop-up pour les vidéos démo
 
 const videoModal = document.getElementById('video-modal');
